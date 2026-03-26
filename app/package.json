@@ -1,0 +1,12 @@
+{
+  "name": "cline-kanban-pinokio-app",
+  "private": true,
+  "description": "Local Pinokio wrapper for Cline Kanban.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "kanban": "0.1.45"
+  }
+}

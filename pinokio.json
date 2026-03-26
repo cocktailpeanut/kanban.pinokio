@@ -1,0 +1,27 @@
+{
+  "title": "Cline Kanban",
+  "description": "1-click launcher for Cline Kanban, a local orchestration board for coding agents.",
+  "icon": "icon.png",
+  "posts": [
+    "https://x.com/cline/status/2037182739695493399?s=20"
+  ],
+  "links": [
+    {
+      "title": "Project",
+      "links": [
+        {
+          "title": "GitHub",
+          "value": "https://github.com/cline/kanban"
+        },
+        {
+          "title": "NPM",
+          "value": "https://www.npmjs.com/package/kanban"
+        },
+        {
+          "title": "Docs",
+          "value": "https://docs.cline.bot/kanban/overview"
+        }
+      ]
+    }
+  ]
+}

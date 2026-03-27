@@ -4,7 +4,7 @@ module.exports = {
   description: "Local orchestration board for coding agents. Run many tasks in parallel, review diffs, and chain worktrees together.",
   icon: "icon.png",
   menu: async (kernel, info) => {
-    let installed = info.exists("app/node_modules/kanban/dist/cli.js")
+    let installed = info.exists("app/kanban/dist/cli.js")
     let running = {
       install: info.running("install.js"),
       start: info.running("start.js"),
@@ -38,7 +38,7 @@ module.exports = {
             {
               icon: "fa-solid fa-folder-open",
               text: "App Files",
-              href: "app?fs=true",
+              href: "app/kanban?fs=true",
             }
           ]
         } else {
@@ -74,7 +74,7 @@ module.exports = {
           {
             icon: "fa-solid fa-folder-open",
             text: "App Files",
-            href: "app?fs=true",
+            href: "app/kanban?fs=true",
           },
           {
             icon: "fa-solid fa-book",

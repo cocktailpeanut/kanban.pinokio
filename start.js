@@ -4,9 +4,9 @@ module.exports = {
     {
       method: "shell.run",
       params: {
-        path: "app",
+        path: "app/kanban",
         message: [
-          "node node_modules/kanban/dist/cli.js --no-open --port auto"
+          "node dist/cli.js --no-open --port auto"
         ],
         on: [{
           "event": "/(http:\\/\\/[0-9.:]+)/",

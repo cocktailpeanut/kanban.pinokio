@@ -1,10 +1,11 @@
 # Cline Kanban Pinokio Launcher
 
-This launcher installs and runs [Cline Kanban](https://github.com/cline/kanban), a local orchestration board for coding agents. It starts a local web server inside your current Pinokio project so you can run many tasks in parallel, review diffs, and chain worktrees together from a browser UI.
+This launcher installs and runs a fork of [Cline Kanban](https://github.com/cline/kanban) from [cocktailpeanut/kanban](https://github.com/cocktailpeanut/kanban). It starts a local web server inside your current Pinokio project so you can run many tasks in parallel, review diffs, and chain worktrees together from a browser UI.
 
 ## What it does
 
-- Installs the official `kanban` npm package locally inside [`app/package.json`](app/package.json)
+- Clones [`cocktailpeanut/kanban`](https://github.com/cocktailpeanut/kanban) into `app/kanban`
+- Builds the cloned repo locally with `npm install`, `npm --prefix web-ui install`, and `npm run build`
 - Starts Kanban on `127.0.0.1` with `--port auto` to avoid port collisions
 - Captures the running local URL and exposes it in the Pinokio sidebar
 - Provides install, start, update, and reset scripts
@@ -20,20 +21,20 @@ Kanban expects to run from the root of a git repository. If you start it from a 
 
 ## Scripts
 
-- `install.js`: runs `npm install` inside `app`
-- `start.js`: launches `node node_modules/kanban/dist/cli.js --no-open --port auto`
-- `update.js`: installs the latest published `kanban` version into `app/node_modules` without rewriting `app/package.json`
-- `reset.js`: removes `app/node_modules` and `app/package-lock.json`
+- `install.js`: clones `cocktailpeanut/kanban` into `app/kanban`, installs dependencies, and builds `dist/`
+- `start.js`: launches `node dist/cli.js --no-open --port auto` from `app/kanban`
+- `update.js`: pulls the cloned repo and rebuilds it locally
+- `reset.js`: removes `app/kanban`, `app/node_modules`, and `app/package-lock.json`
 
 ## Runtime details
 
-- Published install pin: `kanban@0.1.45`
+- Git source: `https://github.com/cocktailpeanut/kanban`
 - Default host: `127.0.0.1`
 - Default port: `3484`
 - Launcher behavior: passes `--port auto` and `--no-open`
-- Update behavior: installs `kanban@latest` locally with `--no-save --package-lock=false`
+- Update behavior: runs `git pull`, reinstalls dependencies, and rebuilds the cloned repo
 
-Running `Update` does not modify the published launcher manifest. If you later run `Reset` and `Install`, the launcher goes back to the version pinned in [`app/package.json`](app/package.json).
+Running `Update` pulls the latest state of the fork and rebuilds it locally. If you later run `Reset` and `Install`, the launcher reclones the fork into `app/kanban`.
 
 The published Kanban CLI prints a startup line like:
 

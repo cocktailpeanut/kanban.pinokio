@@ -14,8 +14,8 @@ module.exports = {
       params: {
         path: "app/kanban",
         message: [
-          "npm install",
-          "npm --prefix web-ui install",
+          "npm ci",
+          "npm --prefix web-ui ci",
           "npm run build"
         ]
       }

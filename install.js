@@ -4,8 +4,9 @@ module.exports = {
       when: "{{!exists('app/kanban')}}",
       method: "shell.run",
       params: {
+        path: "app",
         message: [
-          "git clone https://github.com/cocktailpeanut/kanban app/kanban"
+          "git clone https://github.com/cline/kanban"
         ]
       }
     },
